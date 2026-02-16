@@ -1,0 +1,2 @@
+# Python 3.13+ requirements for Todo CLI Application
+# Only standard library components - no external dependencies required

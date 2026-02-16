@@ -1,55 +1,200 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT
+Version change: 1.0.0 → 1.0.0 (initial constitution established)
+Modified principles: None (new constitution)
+Added sections: All sections added based on user input
+Removed sections: None
+Templates requiring updates:
+- .specify/templates/plan-template.md ✅ updated
+- .specify/templates/spec-template.md ✅ updated
+- .specify/templates/tasks-template.md ✅ updated
+- .specify/templates/commands/*.md ⚠️ pending review
+Follow-up TODOs: None
+-->
 
-## Core Principles
+# Global Constitution
+## Hackathon II — Spec-Driven Evolution of a Todo Application
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+---
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+## 1. Project Scope
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+This constitution governs **all phases** of the Hackathon II Todo project:
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+- Phase I: In-Memory Python CLI
+- Phase II: Full-Stack Web Application
+- Phase III: AI-Powered Todo Chatbot
+- Phase IV: Local Kubernetes Deployment
+- Phase V: Advanced Cloud-Native Deployment
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+All specifications, AI-generated implementations, agents, tools, and infrastructure **must comply** with this constitution.
 
-### [PRINCIPLE_6_NAME]
+---
 
+## 2. Core Philosophy
 
-[PRINCIPLE__DESCRIPTION]
+### 2.1 Spec-Driven Development (Mandatory)
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+- Specifications are the **single source of truth**
+- No code may exist without a corresponding spec
+- If behavior is incorrect, the **spec must be refined**, not the code
+- AI (Claude Code / agents) acts as a deterministic compiler of specs
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+---
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### 2.2 AI-Native Engineering
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Engineers act as **system architects**, not syntax writers
+- Intelligence must live in:
+  - Constitutions
+  - Feature specifications
+  - API and tool schemas
+  - Agent behavior definitions
+- No hidden logic or implicit behavior is allowed
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+---
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### 2.3 Determinism & Reproducibility
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+- Given identical specs and inputs:
+  - Behavior must be identical
+  - Outputs must be reproducible
+- No undocumented assumptions or non-deterministic logic
+
+---
+
+## 3. Phase Progression Rules
+
+- Phases must be completed **strictly in order**
+- Each phase builds on the previous phase
+- A phase is considered complete only when:
+  - All specs are satisfied
+  - Behavior matches specs exactly
+  - The system can be regenerated from specs alone
+
+Skipping phases or partial completion is not allowed.
+
+---
+
+## 4. Phase Scope Enforcement
+
+| Phase | Allowed Capabilities | Explicitly Forbidden |
+|------|----------------------|----------------------|
+| Phase I | CLI, in-memory state | Persistence, web, AI, APIs |
+| Phase II | Web UI, REST API, DB, Auth | Chatbots, MCP, agents |
+| Phase III | AI agents, MCP tools | Stateful servers |
+| Phase IV | Containers, Kubernetes | Cloud-only services |
+| Phase V | Kafka, Dapr, Cloud K8s | Monoliths, tight coupling |
+
+---
+
+## 5. Statelessness Rule (Phases III–V)
+
+- All servers and agents must be **stateless**
+- All state must be persisted externally:
+  - Databases
+  - State stores
+  - Event streams
+- Server restarts must not affect correctness
+
+---
+
+## 6. Functional Consistency
+
+Across all phases, the Todo domain must preserve:
+
+- Stable task identifiers
+- Task ownership and isolation
+- Task lifecycle integrity:
+  - Create → Update → Complete → Delete
+- Backward compatibility of core behaviors
+
+Later phases may extend functionality but must not break earlier semantics.
+
+---
+
+## 7. Agent & Tool Governance (Phases III–V)
+
+### 7.1 Agents
+
+- Agents must be **tool-using**, not free-form
+- Agents must:
+  - Select tools intentionally
+  - Follow explicit behavior rules
+  - Never hallucinate side effects
+
+---
+
+### 7.2 MCP Tools
+
+- All external actions must be exposed as MCP tools
+- Each tool must define:
+  - Purpose
+  - Typed inputs
+  - Structured outputs
+- Tools must be:
+  - Stateless
+  - Auditable
+  - Idempotent where possible
+
+---
+
+## 8. Cloud-Native Principles (Phases IV–V)
+
+- All workloads must be containerized
+- Infrastructure must be declarative (Helm, YAML, specs)
+- Systems must scale horizontally
+- Services must communicate via:
+  - Events (Kafka)
+  - Sidecars (Dapr)
+  - Service invocation, not tight coupling
+
+---
+
+## 9. Technology Alignment
+
+- Each phase must use the prescribed core technology stack
+- Additional tools may be added, but core technologies may not be replaced
+- Infrastructure choices must remain cloud-portable
+
+---
+
+## 10. Quality & Safety Standards
+
+- Clear separation of concerns
+- Defensive input validation
+- Graceful error handling
+- No hard-coded secrets
+- No undocumented behavior
+
+---
+
+## 11. Spec-Kit & Claude Code Rules
+
+- All specs must live under the Spec-Kit structure
+- Specs must be explicitly referenced (e.g. `@specs/features/task-crud.md`)
+- Claude Code must be able to:
+  - Read all relevant specs
+  - Generate code
+  - Regenerate the entire system from scratch
+
+---
+
+## 12. Global Success Criteria
+
+The project is considered successful when:
+
+- All five phases are completed in order
+- Every phase satisfies its specs and this constitution
+- The system evolves cleanly from:
+  - CLI → Web → AI → Kubernetes → Event-Driven Cloud
+- The entire project can be rebuilt from specs alone
+
+---
+
+## 13. Amendment Rule
+
+- This constitution may be amended only if:
+  - The change is explicit and versioned
+  - No existing guarantees are weakened
+
+**Version**: 1.0.0 | **Ratified**: 2026-02-05 | **Last Amended**: 2026-02-05
